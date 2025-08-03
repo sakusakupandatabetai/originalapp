@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>カロリー管理アプリ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f9f9f9;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #007acc;
+      color: white;
+      padding: 10px 20px;
+    }
+    .title {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    nav {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    main {
+      max-width: 700px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+      border-radius: 8px;
+    }
+    main h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    .record-header {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .record-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.1rem;
+    }
+    .record-table th, .record-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #ddd;
+    }
+    .record-table th {
+      background-color: #f0f0f0;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="title">カロリー管理アプリ</div>
+  <nav>
+    <a href="#" th:href="@{/profile}">マイプロフィール</a>
+    <a href="#" th:href="@{/input}">入力画面</a>
+    <a href="#" th:href="@{/history}">過去の記録</a>
+  </nav>
+</header>
+
+<main>
+  <h1 th:text="${today} + '　本日の記録'">2025年7月30日 水曜日　本日の記録</h1>
+
+  <table class="record-table">
+    <thead>
+      <tr>
+        <th>運動項目</th>
+        <th>消費カロリー(kcal)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="record : ${records}">
+        <td th:text="${record.exerciseName}">ウォーキング</td>
+        <td th:text="${record.calories}">300</td>
+      </tr>
+      <!-- データが無い場合の表示 -->
+      <tr th:if="${#lists.isEmpty(records)}">
+        <td colspan="2">記録がありません</td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+
+</body>
+</html>
